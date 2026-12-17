@@ -1,9 +1,8 @@
 import axios from 'axios';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
+const API_BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
 
 const api = axios.create({
-  baseURL: API_BASE_URL,
   headers: {
     'Content-Type': 'application/json',
   },
@@ -23,19 +22,19 @@ api.interceptors.request.use(
 
 // Auth API calls
 export const authAPI = {
-  register: (data) => api.post('/auth/register', data),
-  login: (data) => api.post('/auth/login', data),
-  getMe: () => api.get('/auth/me'),
+  register: (data) => api.post(`${API_BASE_URL}/api/auth/register`, data),
+  login: (data) => api.post(`${API_BASE_URL}/api/auth/login`, data),
+  getMe: () => api.get(`${API_BASE_URL}/api/auth/me`),
 };
 
 // Student API calls
 export const studentAPI = {
-  getAll: (params) => api.get('/students', { params }),
-  getMyProfile: () => api.get('/students/me'),
-  getById: (id) => api.get(`/students/${id}`),
-  create: (data) => api.post('/students', data),
-  update: (id, data) => api.put(`/students/${id}`, data),
-  remove: (id) => api.delete(`/students/${id}`),
+  getAll: (params) => api.get(`${API_BASE_URL}/api/students`, { params }),
+  getMyProfile: () => api.get(`${API_BASE_URL}/api/students/me`),
+  getById: (id) => api.get(`${API_BASE_URL}/api/students/${id}`),
+  create: (data) => api.post(`${API_BASE_URL}/api/students`, data),
+  update: (id, data) => api.put(`${API_BASE_URL}/api/students/${id}`, data),
+  remove: (id) => api.delete(`${API_BASE_URL}/api/students/${id}`),
 };
 
 export default api;
